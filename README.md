@@ -9,16 +9,22 @@
 
 ## 使用方式一：远程分流（推荐）
 
-在 Quantumult X 主配置的 `[filter_remote]` **最上面**加入一行：
-
-```text
-https://raw.githubusercontent.com/huanglong6828/qx-filter-rules/main/hongguo-lite-qx.list, tag=红果去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
-```
-
-如 GitHub Raw 访问不稳定，可改用 jsDelivr 镜像：
+在 Quantumult X 主配置的 `[filter_remote]` **最上面**加入一行。推荐使用 jsDelivr 镜像（GitHub Raw 在部分网络下会返回 429）：
 
 ```text
 https://cdn.jsdelivr.net/gh/huanglong6828/qx-filter-rules@main/hongguo-lite-qx.list, tag=红果去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
+```
+
+备用镜像：
+
+```text
+https://fastly.jsdelivr.net/gh/huanglong6828/qx-filter-rules@main/hongguo-lite-qx.list, tag=红果去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
+```
+
+GitHub Raw（如返回 429 请改用上面镜像）：
+
+```text
+https://raw.githubusercontent.com/huanglong6828/qx-filter-rules/main/hongguo-lite-qx.list, tag=红果去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
 ```
 
 保存并重载配置后，QX 的「配置文件 → 远程分流」中会出现“红果去广告”。放在 `[filter_remote]` 最上面可确保先于宽泛直连规则命中。QX 以后会按 `update-interval` 自动更新规则。

@@ -1,0 +1,2 @@
+# 可选进阶版：把以下域名追加到主配置 [mitm] 的 hostname = 后面（保留原有域名，用逗号分隔）。
+*.snssdk.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao-b.com, *.pangolin-sdk-toutiao1.com

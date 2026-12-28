@@ -1,0 +1,5 @@
+# 可选进阶版：把广告请求接口改写为空 JSON（{}，HTTP 200），让 App 认为没有广告。
+# 需要 MITM 与证书，默认不启用。
+# 用法：将以下两条加入主配置 [rewrite_local]，或把本文件的 Raw 地址加入 [rewrite_remote]。
+^https://[^/]*\.snssdk\.com/api/ad/ url reject-dict
+^https://[^/]*pangolin-sdk-toutiao[^/]*/api/ad/union/sdk/ url reject-dict

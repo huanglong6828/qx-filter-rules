@@ -4,12 +4,12 @@
 
 ## 文件
 
-- `hongguo-lite-qx.list`：QX 分流规则，推荐用于现有主配置
-- `hongguo-lite-qx.conf`：独立 QX 配置，仅适用于不需要代理、只想去广告的场景
+- `hongguo-lite-qx.list`：QX 分流规则（基础版，推荐）
+- `qx-plus-rewrite.list` / `qx-plus-mitm.txt`：可选进阶版片段（需要 MITM 与证书，默认不启用）
 
 ## 使用方式一：远程分流（推荐）
 
-在 Quantumult X 主配置（如墨鱼自用 QX 配置）的 `[filter_remote]` **最上面**加入一行：
+在 Quantumult X 主配置的 `[filter_remote]` **最上面**加入一行：
 
 ```text
 https://raw.githubusercontent.com/huanglong6828/qx-filter-rules/main/hongguo-lite-qx.list, tag=红果去广告, force-policy=reject, update-interval=86400, opt-parser=false, enabled=true
@@ -28,14 +28,22 @@ https://cdn.jsdelivr.net/gh/huanglong6828/qx-filter-rules@main/hongguo-lite-qx.l
 1. 先备份当前主配置。
 2. 打开 Quantumult X → 配置文件 → 编辑当前主配置。
 3. 搜索 `[filter_local]`，把 `hongguo-lite-qx.list` 的全文粘贴到 `[filter_local]` 下一行、原有分流规则之前。
-4. **只贴 `.list` 的规则内容**，不要把独立 `.conf` 里的 `[general]`、`[policy]`、`[server_*]`、`[rewrite_*]`、`[http_backend]`、`[mitm]`、`final, direct` 贴进去，也不要新增第二个 `[filter_local]`。
-5. 保存并重载配置，运行模式保持「规则分流」。
+4. 保存并重载配置，运行模式保持「规则分流」。
 
 注意：方式一与方式二**二选一**，不要重复添加。如果重新从远程导入覆盖主配置，本地改动可能被冲掉，需要重新添加。
 
-## 补充：独立配置用法
+## 进阶版（可选，需要 MITM 与证书）
 
-如果只想去广告、不需要任何代理，可把 `hongguo-lite-qx.conf` 作为独立配置导入使用（不含节点，未匹配流量 `final, direct`）。**不要用独立配置覆盖已有的代理主配置**，否则节点、策略组和重写都会被替换。
+基础版把广告域名 `REJECT` 后，App 可能仍显示黑屏/空白的广告位或残留按钮。进阶版把广告请求接口改写为返回空 JSON `{}`（HTTP 200），让 App 认为没有广告，可能消除广告壳。
+
+进阶版**默认不启用**，并且依赖 MITM 解密 HTTPS：
+
+1. 将 `qx-plus-rewrite.list` 里的两条规则加入主配置 `[rewrite_local]`；也可以把该文件的 Raw 地址加入 `[rewrite_remote]` 作为远程重写使用。
+2. 将 `qx-plus-mitm.txt` 中的域名追加到主配置 `[mitm]` 的 `hostname = ...` 末尾（保留原有域名，用逗号分隔）。
+3. 在 QX 中开启 MITM，并安装、信任 QX 根证书：iOS「设置 → 通用 → VPN 与设备管理」安装描述文件，再到「设置 → 通用 → 关于本机 → 证书信任设置」中信任 QX 证书。
+4. 保存并重载配置后测试。
+
+风险与回退：进阶版需要解密 `*.snssdk.com`（字节主 API 域）等域名；如果红果启用了证书固定，会出现打不开或一直转圈。遇到问题时删除 `[rewrite_local]` 中新增的两条规则、从 `[mitm]` 的 hostname 中移除上述域名并关闭 MITM，即可退回基础版。能否消除黑屏广告壳取决于广告是否走 `/api/ad/` 接口，需要实际测试。
 
 ## 验证
 
@@ -44,7 +52,7 @@ https://cdn.jsdelivr.net/gh/huanglong6828/qx-filter-rules@main/hongguo-lite-qx.l
 - `p3-ad-sign.byteimg.com`、`lf*-mgsdk*.dailygn.com`、`ads*-normal*.zijieapi.com`、`*-reading-ad.qznovelvod.com` 等显示 `REJECT`
 - 正片 `*-reading-video*.qznovelvod.com`、`v5-cold*.douyinvod.com` 等保持 `DIRECT`
 
-部分广告内容被拦后，App 可能仍显示黑屏或空白的广告位容器，属正常现象。
+部分广告内容被拦后，App 可能仍显示黑屏或空白的广告位容器，属正常现象；进阶版就是针对这种情况的可选方案。
 
 ## 注意
 

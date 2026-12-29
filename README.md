@@ -1,6 +1,6 @@
 # qx-filter-rules
 
-红果短剧去广告的 Quantumult X 分流规则（基础版 73 条），基于 hongguo-lite v1.0 转换，并结合实测抓包与社区开源清单补充。无需 JavaScript、MITM 或证书。
+红果短剧去广告的 Quantumult X 分流规则（基础版 79 条），基于 hongguo-lite v1.0 转换，并结合实测抓包与社区开源清单补充。无需 JavaScript、MITM 或证书。
 
 ## 文件说明
 

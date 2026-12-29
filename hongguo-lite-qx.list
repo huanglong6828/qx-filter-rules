@@ -1,4 +1,4 @@
-# 红果短剧去广告 · Quantumult X 分流规则（基础版，73 条）
+# 红果短剧去广告 · Quantumult X 分流规则（基础版，79 条）
 # 来源：https://github.com/k6nfmm7dbr-commits/hongguo-lite（原仓库已不可访问）
 # 原规则：surge/hongguo-lite.sgmodule
 # 用法一（推荐）：将本文件远程地址加入主配置 [filter_remote]。
@@ -99,6 +99,15 @@ host-suffix, ankltoken.com, reject
 host-wildcard, minigame*-normal*.zijieapi.com, reject
 host-wildcard, saveu*-normal*.zijieapi.com, reject
 
+# ── 2026-12-29 USB 抓包复测：小游戏广告仍加载的未拦截域名 ──
+# 小游戏广告素材/开发者素材、Stark 小游戏 SDK 与接口
+host-wildcard, *-developer-sign.bytemaimg.com, reject
+host-wildcard, *-stark-cdn.bdgp.cc, reject
+host-wildcard, mssdk*-normal*.zijieapi.com, reject
+# 电商广告接口（BanAD.list 收录 isaas5/ecom5-normal-lf.ecombdapi.com）
+host-wildcard, ecom*-normal-*.ecombdapi.com, reject
+host-wildcard, isaas*-normal-*.ecombdapi.com, reject
+
 # ── 2026-12-24 对照 BanAD.list / home-dns-adblock / openwrt-shortdrama-adblock 补充 ──
 # 广告图片 / 签名 / 广告视频关键词（比单个域名覆盖更广，均带前导连字符避免误伤）
 host-keyword, -ad.byteimg.com, reject
@@ -125,6 +134,7 @@ host-suffix, wmzfylgdsz.com, reject
 host-suffix, wuchuyun.com, reject
 host-suffix, xinqiucc.com, reject
 host-suffix, ydycdn.com, reject
+host-suffix, ydycdn.cn, reject
 host-suffix, qrstuvwxyzab.com, reject
 host-suffix, jomoxc.com, reject
 

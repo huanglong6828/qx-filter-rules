@@ -1,23 +1,22 @@
-# 红果短剧 · HongGuo Lite for Quantumult X（基础版）
-# 来源：https://github.com/k6nfmm7dbr-commits/hongguo-lite
+# 红果短剧去广告 · Quantumult X 分流规则（基础版，73 条）
+# 来源：https://github.com/k6nfmm7dbr-commits/hongguo-lite（原仓库已不可访问）
 # 原规则：surge/hongguo-lite.sgmodule
-# 用法：将本文件内容粘贴到现有配置 [filter_local] 开头，不要新增第二个同名分区。
-# 无需 JavaScript、MITM、证书或远程订阅；请使用规则分流模式。
-# 本文件是分流规则，不是重写，也不是完整配置。
-# 作用于所有使用这些域名的 App，不限于红果短剧。
+# 用法一（推荐）：将本文件远程地址加入主配置 [filter_remote]。
+# 用法二：将本文件全部内容粘贴到主配置 [filter_local] 开头（与用法一二选一）。
+# 要求：运行模式为「规则分流」；无需 JavaScript、MITM 或证书。
+# 本文件是分流规则，不是重写，也不是完整配置；作用于所有使用这些域名的 App。
 # 看广告领奖励/解锁可能失败；不保证去除全部广告或降低内存。
-# 不拦视频 CDN 或 snssdk.com / zijieapi.com / fqnovel.com 主域。
-# 上游数字正则 ^ads[0-9]+-normal\.zijieapi\.com$ 改用下面的通配符；
-# ads*-normal.zijieapi.com 也会匹配非数字或空编号，范围比上游略宽。
-# 本地补充：字节小游戏试玩广告（dailygn.com / mgsdk）与 ads*-normal-* 变体，
-# 依据 2026-12-20 手机 QX 网络活动实测添加，并参考
-# nethao/openwrt-shortdrama-adblock、abclq/home-dns-adblock 补齐同类广告域；
-# 2026-12-24 USB 抓包复测：补充 *-applog-* / *-misc-* 变体、praisewindow、dig.bdurl.net；
-# 同日广告页复测补充 ankl token.com（小游戏素材 CDN）、minigame/saveu/tnc 子域；
-# 2026-12-24 对照 xuxuliooo/Rules BanAD.list、abclq/home-dns-adblock、
-# nethao/openwrt-shortdrama-adblock 三个项目再补充一批红果广告域。
-# 以下补充均不属于上游 v1.0。
-# 回滚：删除或注释本文件添加的规则；不要改动原有分流。
+# 不拦截正片视频 CDN 或 snssdk.com / zijieapi.com / fqnovel.com 主域。
+# 回滚：删除对应规则或远程分流条目即可。
+#
+# 与上游 hongguo-lite v1.0 的差异：
+# - 上游数字正则 ^ads[0-9]+-normal\.zijieapi\.com$ 改为通配符 ads*-normal.zijieapi.com，
+#   也会匹配非数字或空编号，范围比上游略宽。
+# - 以下补充规则基于 2026-12-20/24 手机 QX 网络活动与 USB 抓包实测，并参考
+#   xuxuliooo/Rules BanAD.list、abclq/home-dns-adblock、nethao/openwrt-shortdrama-adblock：
+#   小游戏试玩广告（dailygn.com / mgsdk / ankltoken.com）、*-applog-* / *-misc-* 变体、
+#   praisewindow、dig.bdurl.net、minigame/saveu/tnc 子域等。
+#   补充规则不属于上游 v1.0。
 
 # 穿山甲 / Pangle 广告 SDK
 host-keyword, pangolin, reject

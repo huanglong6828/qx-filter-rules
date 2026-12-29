@@ -51,6 +51,20 @@ https://raw.githubusercontent.com/huanglong6828/qx-filter-rules/main/hongguo-lit
 
 风险与回退：进阶版需要解密 `*.snssdk.com`（字节主 API 域）等域名；如果红果启用了证书固定，会出现打不开或一直转圈。遇到问题时删除 `[rewrite_local]` 中新增的两条规则、从 `[mitm]` 的 hostname 中移除上述域名并关闭 MITM，即可退回基础版。能否消除黑屏广告壳取决于广告是否走 `/api/ad/` 接口，需要实际测试。
 
+## 重要：在主配置 `[general]` 屏蔽 QUIC（UDP 443）
+
+QX 的分流规则只能按域名、IP 等匹配，**无法按协议或端口拦截**；而字节系广告 SDK 会通过 QUIC（UDP 443）直连 CDN IP，QUIC 的 SNI 经过加密，域名规则匹配不到，广告内容会绕过 `.list` 的 `REJECT` 规则加载。
+
+请确认主配置 `[general]` 中启用：
+
+```ini
+udp_drop_list = 443, STUN, QUIC
+```
+
+墨鱼自用配置等主配置里通常已有这一行但默认被注释（`#udp_drop_list = 443, STUN, QUIC`），删掉前面的 `#` 保存并重载配置即可。这样 QUIC 会被丢弃，App 自动回退到 TCP HTTPS，域名规则就能生效。
+
+不要用 `ip-cidr` 去封抓到的 CDN IP：这些 IP 是共享边缘节点且会轮换，容易误伤正片和其他正常业务。
+
 ## 验证
 
 打开红果后，在 QX「网络活动」中确认：
